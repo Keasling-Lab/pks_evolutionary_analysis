@@ -1,0 +1,33 @@
+[project]
+name = "pks-evolutionary-analysis"
+version = "0.1.0"
+description = "Conservation and coevolution analysis of TR7, RimA and RimB_M1 under gLM2 and ESM2"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "biopython>=1.81",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "seaborn>=0.13",
+]
+
+[dependency-groups]
+# Needed to execute the analysis notebooks in code/.
+notebook = [
+    "ipykernel>=6.25",
+    "jupyterlab>=4.0",
+]
+# Only for the generation notebooks in colab/, which normally run on Colab with
+# a GPU and install their own dependencies there. Listed for reference; not
+# required to reproduce the figures from the committed matrices.
+#   fair-esm    -> ESM2 notebooks (torch.hub)
+#   transformers -> gLM2 notebooks (AutoModelForMaskedLM)
+generate = [
+    "bokeh>=3.2",
+    "fair-esm>=2.0",
+    "torch>=2.0",
+    "tqdm>=4.65",
+    "transformers>=4.40",
+]
